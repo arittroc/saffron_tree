@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-luxury-black: #0A0A0A;
+  --color-luxury-charcoal: #121212;
+  --color-luxury-gold: #C5A059;
+  --color-luxury-gold-light: #E2C99B;
+  --color-luxury-blue: #0A2463;
+  --color-luxury-blue-light: #1E3A8A;
+  --color-luxury-accent: #B8860B;
+
+  --font-playfair: "Playfair Display", serif;
+  --font-inter: "Inter", sans-serif;
+
+  --background-image-luxury-gradient: linear-gradient(to bottom, rgba(10,10,10,0.8), rgba(10,10,10,0.95));
+  --background-image-aquarium-glow: radial-gradient(circle at center, rgba(10,36,99,0.4) 0%, rgba(10,10,10,1) 70%);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  body {
+    @apply bg-luxury-black text-white antialiased;
+    font-family: var(--font-inter);
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  h1, h2, h3, h4 {
+    font-family: var(--font-playfair);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes slow-zoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 20s linear infinite alternate;
+}
+
+html {
+  scroll-behavior: smooth;
 }
